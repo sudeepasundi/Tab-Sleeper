@@ -1,0 +1,47 @@
+{
+  "manifest_version": 3,
+  "name": "Tab Sleeper",
+  "version": "1.0.0",
+  "description": "Suspend inactive tabs on demand or automatically to free memory.",
+  "permissions": [
+    "tabs",
+    "storage",
+    "alarms",
+    "scripting",
+    "notifications",
+    "windows"
+  ],
+  "host_permissions": ["<all_urls>"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png"
+    },
+    "default_badge_text": ""
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "commands": {
+    "sleep-active-tab": {
+      "suggested_key": { "default": "Alt+S" },
+      "description": "Sleep the active tab"
+    },
+    "wake-active-tab": {
+      "suggested_key": { "default": "Alt+W" },
+      "description": "Wake the active tab"
+    }
+  }
+}

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Tab Sleeper</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <main class="popup-shell">
+      <header class="popup-header">
+        <h1><span aria-hidden="true">💤</span> Tab Sleeper</h1>
+        <button id="sleepAllButton" type="button">Sleep all</button>
+      </header>
+
+      <section id="tabList" class="tab-list" aria-label="Tabs"></section>
+
+      <footer class="popup-footer">
+        <button id="optionsButton" type="button">Options</button>
+        <button id="refreshButton" type="button">Refresh</button>
+      </footer>
+    </main>
+    <script src="popup.js"></script>
+  </body>
+</html>

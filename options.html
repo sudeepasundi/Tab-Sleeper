@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Tab Sleeper Options</title>
+    <link rel="stylesheet" href="options.css">
+  </head>
+  <body>
+    <main class="options-shell">
+      <header class="page-header">
+        <h1>Tab Sleeper</h1>
+        <p>Choose when tabs sleep and which URL patterns are protected or forced.</p>
+      </header>
+
+      <form id="optionsForm" class="settings-panel">
+        <label class="setting-row">
+          <span>
+            <strong>Enable auto-sleep</strong>
+            <small>Automatically discard inactive tabs after the timeout.</small>
+          </span>
+          <input id="autoSleep" type="checkbox" role="switch">
+        </label>
+
+        <section class="setting-block">
+          <label for="timeoutMinutes">
+            <strong>Inactivity timeout</strong>
+            <small><span id="timeoutValue">30</span> min</small>
+          </label>
+          <input id="timeoutMinutes" type="range" min="1" max="120" step="1">
+          <input id="timeoutNumber" type="number" min="1" max="120" step="1" aria-label="Timeout minutes">
+        </section>
+
+        <label class="setting-row">
+          <span>
+            <strong>Skip audible tabs</strong>
+            <small>Tabs playing sound stay awake unless blacklisted.</small>
+          </span>
+          <input id="skipAudible" type="checkbox" role="switch">
+        </label>
+
+        <label class="setting-row">
+          <span>
+            <strong>Skip pinned tabs</strong>
+            <small>Pinned tabs stay awake unless blacklisted.</small>
+          </span>
+          <input id="skipPinned" type="checkbox" role="switch">
+        </label>
+
+        <section class="setting-block">
+          <label for="whitelist">
+            <strong>Whitelist patterns</strong>
+            <small>One glob per line. Patterns like *://mail.google.com/* prevent sleep.</small>
+          </label>
+          <textarea id="whitelist" rows="5" spellcheck="false"></textarea>
+        </section>
+
+        <section class="setting-block">
+          <label for="blacklist">
+            <strong>Blacklist patterns</strong>
+            <small>One glob per line. Patterns like *://news.example.com/* force sleep when possible.</small>
+          </label>
+          <textarea id="blacklist" rows="5" spellcheck="false"></textarea>
+        </section>
+
+        <footer class="form-footer">
+          <span id="saveStatus" class="save-status" aria-live="polite"></span>
+          <button id="saveButton" type="submit">Save</button>
+        </footer>
+      </form>
+    </main>
+    <script src="options.js"></script>
+  </body>
+</html>

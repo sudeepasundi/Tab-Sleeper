@@ -1,0 +1,162 @@
+:root {
+  color-scheme: light dark;
+  --bg: #ffffff;
+  --panel: #f8fafc;
+  --text: #111827;
+  --muted: #64748b;
+  --border: #e2e8f0;
+  --hover: #f1f5f9;
+  --purple: #6366f1;
+  --purple-soft: #eef2ff;
+  --green: #15803d;
+  --green-soft: #dcfce7;
+  --button-bg: transparent;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #111827;
+    --panel: #0f172a;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --border: #334155;
+    --hover: #1e293b;
+    --purple-soft: rgba(99, 102, 241, 0.18);
+    --green-soft: rgba(34, 197, 94, 0.18);
+    --green: #86efac;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  width: 360px;
+  margin: 0;
+  color: var(--text);
+  background: var(--bg);
+  font: 13px/1.4 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+button {
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  color: var(--text);
+  background: var(--button-bg);
+  cursor: pointer;
+  font: inherit;
+  padding: 6px 10px;
+}
+
+button:hover {
+  border-color: var(--purple);
+  background: var(--hover);
+}
+
+button:disabled {
+  cursor: wait;
+  opacity: 0.55;
+}
+
+.popup-shell {
+  min-height: 180px;
+  background: var(--bg);
+}
+
+.popup-header,
+.popup-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px;
+  background: var(--panel);
+}
+
+.popup-header {
+  border-bottom: 1px solid var(--border);
+}
+
+.popup-footer {
+  border-top: 1px solid var(--border);
+}
+
+h1 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+h1 span {
+  color: var(--purple);
+  font-size: 12px;
+  margin-right: 6px;
+}
+
+.tab-list {
+  max-height: 480px;
+  overflow-y: auto;
+}
+
+.tab-row {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.tab-row:hover {
+  background: var(--hover);
+}
+
+.tab-row.is-sleeping {
+  opacity: 0.7;
+}
+
+.favicon {
+  width: 16px;
+  height: 16px;
+  border-radius: 3px;
+}
+
+.tab-title {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.status {
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  padding: 5px 7px;
+  white-space: nowrap;
+}
+
+.status.sleeping {
+  color: var(--purple);
+  background: var(--purple-soft);
+}
+
+.status.active {
+  color: var(--green);
+  background: var(--green-soft);
+}
+
+.row-action {
+  min-width: 54px;
+  padding-inline: 8px;
+}
+
+.empty-state {
+  color: var(--muted);
+  padding: 24px 12px;
+  text-align: center;
+}
